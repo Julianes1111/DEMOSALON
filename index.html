@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Salón de Belleza de Alta Gama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-pale: #F5EDD8;
+    --rose: #E8C4C4;
+    --rose-deep: #C9969B;
+    --blush: #F7EEEA;
+    --cream: #FAF7F4;
+    --white: #FFFFFF;
+    --charcoal: #2C2622;
+    --warm-gray: #8A7E78;
+    --border: rgba(201, 169, 110, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+  body:hover .cursor-ring { opacity: 0.6; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(250, 247, 244, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--charcoal); }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-weight: 300; transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--warm-gray); }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 24px; border: 1px solid rgba(255,255,255,0.5);
+    color: var(--white); text-decoration: none; font-weight: 300;
+    transition: all 0.3s;
+  }
+  nav.scrolled .nav-cta { border-color: var(--gold); color: var(--gold); }
+  .nav-cta:hover { background: var(--gold); border-color: var(--gold); color: var(--white) !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1px; background: var(--white); transition: all 0.3s; }
+  nav.scrolled .hamburger span { background: var(--charcoal); }
+
+  /* Hero */
+  #hero {
+    height: 100vh; min-height: 700px;
+    position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a0f0b 0%, #2C1810 40%, #3D2318 70%, #1a0f0b 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%
+    );
+    background-size: 20px 20px;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+  }
+  .hero-orb-1 { width: 500px; height: 500px; background: rgba(201,169,110,0.12); top: -100px; right: -100px; }
+  .hero-orb-2 { width: 400px; height: 400px; background: rgba(232,196,196,0.08); bottom: -100px; left: -50px; }
+  .hero-orb-3 { width: 300px; height: 300px; background: rgba(201,169,110,0.06); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  .hero-content {
+    position: relative; z-index: 2; text-align: center;
+    max-width: 780px; padding: 0 30px;
+  }
+  .hero-tag {
+    display: inline-block; font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: '—'; margin: 0 10px; opacity: 0.5;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300; color: var(--white); line-height: 1.05;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle {
+    font-size: 13px; letter-spacing: 1.5px; color: rgba(255,255,255,0.55);
+    font-weight: 200; line-height: 1.8; margin-bottom: 50px;
+    max-width: 480px; margin-left: auto; margin-right: auto;
+    opacity: 0; animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+  .btn-primary {
+    padding: 16px 44px; background: var(--gold); color: var(--white);
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; font-weight: 400; transition: all 0.3s;
+    border: none; cursor: none;
+  }
+  .btn-primary:hover { background: #B8935D; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,169,110,0.35); }
+  .btn-outline {
+    padding: 16px 44px; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8);
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; font-weight: 300; transition: all 0.3s; cursor: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: fadeUp 0.9s ease 1.2s forwards;
+  }
+  .scroll-text { font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(201,169,110,0.5), transparent); animation: scrollDown 1.5s ease infinite; }
+  @keyframes scrollDown { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+  /* Section layout */
+  section { padding: 110px 60px; }
+  .section-label {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 18px; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 58px); font-weight: 300; line-height: 1.1;
+    color: var(--charcoal);
+  }
+  .section-title em { font-style: italic; color: var(--rose-deep); }
+  .section-line {
+    width: 50px; height: 1px; background: var(--gold); margin: 28px 0;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* Services */
+  #servicios { background: var(--white); }
+  .services-intro { max-width: 540px; margin-bottom: 70px; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .service-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; background: var(--blush);
+    cursor: none; group: true;
+  }
+  .service-card:nth-child(2) { background: #EDE0D0; }
+  .service-card:nth-child(3) { background: #E8DDD5; }
+  .service-card:nth-child(4) { background: #F0E6DF; }
+
+  .service-icon {
+    position: absolute; top: 40px; left: 36px;
+    font-size: 36px; transition: transform 0.4s ease;
+  }
+  .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); }
+
+  .service-content {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 36px;
+    background: linear-gradient(to top, rgba(44,38,34,0.85) 0%, transparent 100%);
+    transform: translateY(20px); transition: transform 0.4s ease;
+  }
+  .service-card:hover .service-content { transform: translateY(0); }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 24px;
+    color: var(--white); font-weight: 400; margin-bottom: 8px;
+  }
+  .service-desc { font-size: 11px; letter-spacing: 0.5px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+  .service-price {
+    display: inline-block; margin-top: 14px; padding: 6px 16px;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* Gallery */
+  #galeria { background: var(--cream); }
+  .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 3px;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden; background: var(--blush);
+    aspect-ratio: 1; cursor: none;
+  }
+  .gallery-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+  .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: 2/1; }
+
+  .gallery-inner {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--gold-pale) 50%, var(--blush) 100%);
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover .gallery-inner { transform: scale(1.04); }
+
+  .gallery-placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0.5;
+  }
+  .gallery-placeholder .ico { font-size: 32px; }
+  .gallery-placeholder span { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--warm-gray); }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,38,34,0.7) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 24px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--white); }
+
+  /* Testimonials */
+  #testimonios { background: var(--charcoal); position: relative; overflow: hidden; }
+  .test-bg { position: absolute; inset: 0; opacity: 0.03; background: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 40px); }
+  .test-quote { font-size: 120px; font-family: 'Cormorant Garamond', serif; color: var(--gold); opacity: 0.15; line-height: 1; margin-bottom: -30px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+  .test-card {
+    padding: 44px; border: 1px solid rgba(201,169,110,0.15);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .test-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-4px); }
+  .stars { color: var(--gold); font-size: 12px; letter-spacing: 4px; margin-bottom: 22px; }
+  .test-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic;
+    color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 28px;
+  }
+  .test-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-pale), var(--rose));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--charcoal);
+  }
+  .author-name { font-size: 12px; letter-spacing: 1px; color: var(--white); }
+  .author-role { font-size: 10px; letter-spacing: 1.5px; color: var(--warm-gray); margin-top: 3px; }
+
+  /* Team */
+  #equipo { background: var(--white); }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; }
+  .team-card { text-align: center; }
+  .team-photo {
+    width: 100%; aspect-ratio: 3/4; margin-bottom: 24px; overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--gold-pale) 50%, var(--rose) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .team-emoji { font-size: 64px; transition: transform 0.4s; }
+  .team-card:hover .team-emoji { transform: scale(1.08); }
+  .team-overlay {
+    position: absolute; inset: 0;
+    background: rgba(44,38,34,0.5);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .team-card:hover .team-overlay { opacity: 1; }
+  .social-icon { width: 36px; height: 36px; border: 1px solid var(--white); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 14px; cursor: none; }
+  .team-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--charcoal); margin-bottom: 6px; }
+  .team-role { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+
+  /* Booking */
+  #reservas { background: var(--gold-pale); }
+  .booking-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .booking-info .section-title { margin-bottom: 28px; }
+  .booking-feature { display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start; }
+  .feature-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .feature-text { font-size: 13px; color: var(--warm-gray); line-height: 1.7; }
+  .feature-text strong { color: var(--charcoal); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  .booking-form { background: var(--white); padding: 50px; box-shadow: 0 20px 80px rgba(44,38,34,0.08); }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 36px; color: var(--charcoal); }
+  .form-group { margin-bottom: 24px; }
+  .form-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 10px; display: block; }
+  .form-control {
+    width: 100%; padding: 14px 0; border: none; border-bottom: 1px solid var(--border);
+    background: transparent; font-family: 'Jost', sans-serif; font-size: 14px;
+    color: var(--charcoal); outline: none; transition: border-color 0.3s; cursor: none;
+  }
+  .form-control:focus { border-bottom-color: var(--gold); }
+  .form-control option { color: var(--charcoal); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* Calendar */
+  .calendar { margin-top: 8px; }
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .cal-month { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--charcoal); }
+  .cal-nav { width: 30px; height: 30px; border: 1px solid var(--border); background: none; cursor: none; font-size: 16px; color: var(--warm-gray); transition: all 0.2s; }
+  .cal-nav:hover { border-color: var(--gold); color: var(--gold); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-day-name { text-align: center; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray); padding: 6px 0; }
+  .cal-day {
+    text-align: center; padding: 8px 2px; font-size: 12px; cursor: none;
+    color: var(--charcoal); transition: all 0.2s; border: 1px solid transparent;
+  }
+  .cal-day:hover:not(.disabled):not(.empty) { border-color: var(--gold); color: var(--gold); }
+  .cal-day.selected { background: var(--gold); color: var(--white) !important; border-color: var(--gold); }
+  .cal-day.today { color: var(--gold); font-weight: 500; }
+  .cal-day.disabled { color: var(--border); cursor: default; }
+  .cal-day.empty { cursor: default; }
+
+  .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .time-slot {
+    padding: 9px; border: 1px solid var(--border); text-align: center;
+    font-size: 11px; cursor: none; transition: all 0.2s; color: var(--charcoal);
+  }
+  .time-slot:hover:not(.unavailable) { border-color: var(--gold); color: var(--gold); }
+  .time-slot.selected { background: var(--gold); color: var(--white); border-color: var(--gold); }
+  .time-slot.unavailable { opacity: 0.3; cursor: default; }
+
+  .btn-book {
+    width: 100%; padding: 18px; background: var(--charcoal); color: var(--white);
+    border: none; font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; cursor: none; transition: all 0.3s; margin-top: 32px;
+  }
+  .btn-book:hover { background: var(--gold); }
+
+  .booking-success {
+    display: none; text-align: center; padding: 40px 0;
+  }
+  .success-icon { font-size: 48px; margin-bottom: 20px; }
+  .success-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--charcoal); margin-bottom: 12px; }
+  .success-text { font-size: 13px; color: var(--warm-gray); line-height: 1.7; }
+
+  /* Contact */
+  #contacto { background: var(--cream); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; }
+  .contact-info-item { margin-bottom: 36px; }
+  .contact-info-item .label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .contact-info-item p { font-size: 14px; color: var(--charcoal); line-height: 1.7; }
+  .contact-form { }
+  .form-control-contact {
+    width: 100%; padding: 16px 20px; border: 1px solid var(--border);
+    background: var(--white); font-family: 'Jost', sans-serif; font-size: 13px;
+    color: var(--charcoal); outline: none; transition: border-color 0.3s; margin-bottom: 16px; cursor: none;
+  }
+  .form-control-contact:focus { border-color: var(--gold); }
+  textarea.form-control-contact { height: 130px; resize: none; }
+  .btn-send {
+    width: 100%; padding: 18px; background: var(--gold); color: var(--white);
+    border: none; font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; cursor: none; transition: background 0.3s;
+  }
+  .btn-send:hover { background: #B8935D; }
+
+  /* Footer */
+  footer {
+    background: var(--charcoal); padding: 70px 60px 40px;
+    position: relative; overflow: hidden;
+  }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 60px; }
+  .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--white); letter-spacing: 4px; }
+  .footer-brand .logo span { color: var(--gold); }
+  .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.8; margin-top: 18px; max-width: 240px; }
+  .footer-col h4 { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a { font-size: 12px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-divider { height: 1px; background: rgba(201,169,110,0.15); margin-bottom: 30px; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 11px; color: rgba(255,255,255,0.3); }
+  .social-links { display: flex; gap: 16px; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(201,169,110,0.25); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: all 0.3s; cursor: none; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* WhatsApp */
+  .whatsapp-btn {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    text-decoration: none; transition: all 0.3s; cursor: none;
+    animation: pulse-wa 2s ease infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
+  .whatsapp-btn svg { width: 28px; height: 28px; fill: white; }
+  @keyframes pulse-wa { 0%,100% { box-shadow: 0 8px 30px rgba(37,211,102,0.35); } 50% { box-shadow: 0 8px 50px rgba(37,211,102,0.6); } }
+  .wa-tooltip {
+    position: absolute; right: 70px; background: var(--charcoal); color: var(--white);
+    font-size: 11px; padding: 8px 14px; white-space: nowrap; letter-spacing: 0.5px;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+  .wa-tooltip::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right: none; border-left-color: var(--charcoal); }
+  .whatsapp-btn:hover .wa-tooltip { opacity: 1; }
+
+  /* Mobile nav */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 99; background: var(--charcoal);
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .mobile-menu.open { display: flex; opacity: 1; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--white); text-decoration: none; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 28px; right: 28px; font-size: 28px; color: var(--white); cursor: none; }
+
+  @media (max-width: 1024px) {
+    section { padding: 80px 40px; }
+    nav { padding: 20px 40px; }
+    nav.scrolled { padding: 14px 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .booking-layout { grid-template-columns: 1fr; gap: 50px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 70px 24px; }
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-title { font-size: 42px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child, .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: 16/9; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .contact-layout { grid-template-columns: 1fr; gap: 50px; }
+    .gallery-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .booking-form { padding: 32px 24px; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursors -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/573001234567" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+  <div class="wa-tooltip">¡Escríbenos!</div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.556 4.127 1.526 5.864L0 24l6.305-1.654C8.058 23.406 9.987 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.48-5.075-1.322l-.361-.213-3.741.981.997-3.648-.235-.374C2.604 15.71 2 13.922 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" onclick="closeMobileMenu()">✕</span>
+  <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+  <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
+  <a href="#equipo" onclick="closeMobileMenu()">Equipo</a>
+  <a href="#reservas" onclick="closeMobileMenu()">Reservas</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lumiè<span>re</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#reservas" class="nav-cta">Reservar</a>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Salón de Belleza de Alta Gama</div>
+    <h1 class="hero-title">
+      Tu belleza,<br><em>nuestra pasión</em>
+    </h1>
+    <p class="hero-subtitle">
+      Experimenta el arte de la transformación en un espacio diseñado para el lujo, la exclusividad y el cuidado personal de primer nivel.
+    </p>
+    <div class="hero-buttons">
+      <a href="#reservas" class="btn-primary">Reservar Cita</a>
+      <a href="#servicios" class="btn-outline">Nuestros Servicios</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-text">Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="servicios">
+  <div class="container">
+    <div class="services-intro reveal">
+      <span class="section-label">Lo que ofrecemos</span>
+      <h2 class="section-title">Arte y <em>cuidado</em><br>en cada detalle</h2>
+      <div class="section-line"></div>
+      <p style="font-size:13px;color:var(--warm-gray);line-height:1.8;">Cada servicio es una experiencia cuidadosamente diseñada para realzar tu belleza natural con técnicas de vanguardia y productos de lujo.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-icon">💅</div>
+        <div class="service-content">
+          <div class="service-name">Manicure</div>
+          <div class="service-desc">Diseños exclusivos con técnicas Gel, Acrílico y Nail Art personalizado para cada ocasión especial.</div>
+          <div class="service-price">Desde $45.000</div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-icon">🌸</div>
+        <div class="service-content">
+          <div class="service-name">Pedicure</div>
+          <div class="service-desc">Ritual completo de hidratación profunda y esmaltado semipermanente con productos europeos.</div>
+          <div class="service-price">Desde $55.000</div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-icon">✨</div>
+        <div class="service-content">
+          <div class="service-name">Maquillaje</div>
+          <div class="service-desc">Maquillaje artístico para novias, eventos y producción fotográfica. Técnica HD y airbrush.</div>
+          <div class="service-price">Desde $120.000</div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.4s">
+        <div class="service-icon">🌿</div>
+        <div class="service-content">
+          <div class="service-name">Skincare</div>
+          <div class="service-desc">Tratamientos faciales con tecnología avanzada: hidrafacial, peeling químico y luminoterapia LED.</div>
+          <div class="service-price">Desde $95.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="galeria">
+  <div class="container">
+    <div class="gallery-header">
+      <div class="reveal">
+        <span class="section-label">Nuestros trabajos</span>
+        <h2 class="section-title">Galería de <em>arte</em></h2>
+      </div>
+      <a href="#reservas" class="btn-primary reveal" style="font-size:10px">Ver más ↗</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" style="transition-delay:0.1s">
+        <div class="gallery-inner" style="background:linear-gradient(135deg,#E8C4C4,#F5EDD8,#C9969B);">
+          <div class="gallery-placeholder"><div class="ico">💅</div><span>Nail Art</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">Nail Art Premium</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.2s">
+        <div class="gallery-inner" style="background:linear-gradient(135deg,#EDE0D0,#C9A96E,#E8D5B0);">
+          <div class="gallery-placeholder"><div class="ico">✨</div><span>Maquillaje</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">Maquillaje Editorial</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.3s">
+        <div class="gallery-inner" style="background:linear-gradient(135deg,#E8DDD5,#D4C4BC,#E8C4C4);">
+          <div class="gallery-placeholder"><div class="ico">🌸</div><span>Pedicure</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">Pedicure Spa</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.4s">
+        <div class="gallery-inner" style="background:linear-gradient(135deg,#F0E6DF,#E8C4C4,#C9A96E);">
+          <div class="gallery-placeholder"><div class="ico">🌿</div><span>Skincare</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">Skincare Glow</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.5s">
+        <div class="gallery-inner" style="background:linear-gradient(135deg,#C9A96E,#E8D5B0,#F5EDD8);">
+          <div class="gallery-placeholder"><div class="ico">👰</div><span>Novia</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">Looks de Novia</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.6s">
+        <div class="gallery-inner" style="background:linear-gradient(135deg,#C9969B,#E8C4C4,#EDE0D0);">
+          <div class="gallery-placeholder"><div class="ico">🔆</div><span>Luminoterapia</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">Luminoterapia LED</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonios">
+  <div class="test-bg"></div>
+  <div class="container" style="position:relative">
+    <div class="reveal">
+      <span class="section-label" style="color:var(--gold)">Lo que dicen</span>
+      <h2 class="section-title" style="color:var(--white)">Clientas que <em style="color:var(--rose)">nos aman</em></h2>
+    </div>
+    <div class="test-quote reveal">"</div>
+    <div class="testimonials-grid">
+      <div class="test-card reveal" style="transition-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Lumière transformó completamente mi look para mi boda. El equipo es increíblemente profesional y el resultado superó todas mis expectativas."</p>
+        <div class="test-author">
+          <div class="author-avatar">V</div>
+          <div>
+            <div class="author-name">Valentina Ospina</div>
+            <div class="author-role">Clienta desde 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:0.2s">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"El tratamiento de skincare que me hicieron fue revelador. Mi piel nunca había estado tan radiante. Definitivamente mi lugar de confianza."</p>
+        <div class="test-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">Sofía Martínez</div>
+            <div class="author-role">Clienta VIP</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:0.3s">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"El nail art que me diseñaron fue una obra de arte. Tuve complientes toda la semana. Sin duda el mejor salón de Bogotá, punto."</p>
+        <div class="test-author">
+          <div class="author-avatar">C</div>
+          <div>
+            <div class="author-name">Catalina Reyes</div>
+            <div class="author-role">Clienta frecuente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="equipo" style="background:var(--white)">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:500px;margin:0 auto 60px">
+      <span class="section-label">Conoce al equipo</span>
+      <h2 class="section-title">Artistas de la <em>belleza</em></h2>
+      <div class="section-line" style="margin:28px auto"></div>
+      <p style="font-size:13px;color:var(--warm-gray);line-height:1.8;">Nuestro equipo de especialistas combina años de experiencia con formación internacional en las técnicas más innovadoras del mundo beauty.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal" style="transition-delay:0.1s">
+        <div class="team-photo" style="background:linear-gradient(135deg,#F7EEEA,#E8D5B0)">
+          <div class="team-emoji">👩‍🎨</div>
+          <div class="team-overlay">
+            <div class="social-icon">ig</div>
+            <div class="social-icon">in</div>
+          </div>
+        </div>
+        <div class="team-name">Isabella Torres</div>
+        <div class="team-role">Directora & Maquilladora</div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.2s">
+        <div class="team-photo" style="background:linear-gradient(135deg,#E8DDD5,#C9969B)">
+          <div class="team-emoji">💅</div>
+          <div class="team-overlay">
+            <div class="social-icon">ig</div>
+            <div class="social-icon">in</div>
+          </div>
+        </div>
+        <div class="team-name">Daniela Castro</div>
+        <div class="team-role">Especialista en Nail Art</div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.3s">
+        <div class="team-photo" style="background:linear-gradient(135deg,#EDE0D0,#C9A96E)">
+          <div class="team-emoji">🌿</div>
+          <div class="team-overlay">
+            <div class="social-icon">ig</div>
+            <div class="social-icon">in</div>
+          </div>
+        </div>
+        <div class="team-name">Natalia Gómez</div>
+        <div class="team-role">Esteticista & Skincare</div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.4s">
+        <div class="team-photo" style="background:linear-gradient(135deg,#F0E6DF,#E8C4C4)">
+          <div class="team-emoji">✨</div>
+          <div class="team-overlay">
+            <div class="social-icon">ig</div>
+            <div class="social-icon">in</div>
+          </div>
+        </div>
+        <div class="team-name">Mariana López</div>
+        <div class="team-role">Especialista en Pedicure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="reservas">
+  <div class="container">
+    <div class="booking-layout">
+      <div class="booking-info reveal-left">
+        <span class="section-label">Agenda tu visita</span>
+        <h2 class="section-title">Reserva tu<br><em>experiencia</em></h2>
+        <div class="section-line"></div>
+        <div class="booking-feature">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Confirmación inmediata</strong>Recibe un mensaje de confirmación en WhatsApp y correo electrónico al instante.</div>
+        </div>
+        <div class="booking-feature">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Cancela sin costo</strong>Modifica o cancela tu cita hasta 24 horas antes sin ningún recargo.</div>
+        </div>
+        <div class="booking-feature">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Especialista asignada</strong>Elige a tu profesional favorita o déjanos asignarte la mejor para tu servicio.</div>
+        </div>
+        <div class="booking-feature">
+          <div class="feature-dot"></div>
+          <div class="feature-text"><strong>Consulta previa</strong>Cada reserva incluye una breve consulta de necesidades y preferencias personales.</div>
+        </div>
+      </div>
+      <div class="booking-form reveal-right">
+        <div id="bookingForm">
+          <div class="form-title">Agendar Cita</div>
+          <div class="form-group">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" class="form-control" placeholder="Tu nombre" id="bName">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" placeholder="+57 300 000 0000" id="bPhone">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo</label>
+              <input type="email" class="form-control" placeholder="correo@email.com" id="bEmail">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Servicio</label>
+            <select class="form-control" id="bService">
+              <option value="">Seleccionar servicio...</option>
+              <option>Manicure Básico — $45.000</option>
+              <option>Manicure Gel — $65.000</option>
+              <option>Nail Art Premium — $85.000</option>
+              <option>Pedicure Spa — $55.000</option>
+              <option>Maquillaje Social — $120.000</option>
+              <option>Maquillaje de Novia — $280.000</option>
+              <option>Skincare Hidrafacial — $95.000</option>
+              <option>Luminoterapia LED — $80.000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Seleccionar fecha</label>
+            <div class="calendar">
+              <div class="cal-header">
+                <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+                <span class="cal-month" id="calMonth"></span>
+                <button class="cal-nav" onclick="changeMonth(1)">›</button>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+            </div>
+          </div>
+          <div class="form-group" id="timeGroup" style="display:none">
+            <label class="form-label">Seleccionar hora</label>
+            <div class="time-slots" id="timeSlots"></div>
+          </div>
+          <button class="btn-book" onclick="confirmBooking()">Confirmar Reserva →</button>
+        </div>
+        <div class="booking-success" id="bookingSuccess">
+          <div class="success-icon">🌸</div>
+          <div class="success-title">¡Cita Confirmada!</div>
+          <p class="success-text">Hemos enviado los detalles de tu reserva a tu correo y WhatsApp. Te esperamos con mucho cariño en Lumière.</p>
+          <div style="margin-top:28px;padding:20px;border:1px solid var(--border)">
+            <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Tu reserva</div>
+            <div id="confirmDetails" style="font-size:13px;color:var(--charcoal);line-height:1.8"></div>
+          </div>
+          <button class="btn-book" style="margin-top:24px" onclick="resetBooking()">Hacer otra reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="reveal-left">
+        <span class="section-label">Encuéntranos</span>
+        <h2 class="section-title">Hablemos de tu<br><em>belleza</em></h2>
+        <div class="section-line"></div>
+        <div class="contact-info-item">
+          <div class="label">Dirección</div>
+          <p>Calle 85 # 11-44, Piso 2<br>Bogotá D.C., Colombia</p>
+        </div>
+        <div class="contact-info-item">
+          <div class="label">Horario de atención</div>
+          <p>Lunes a Viernes: 9:00am – 7:00pm<br>Sábados: 9:00am – 6:00pm<br>Domingos: 10:00am – 4:00pm</p>
+        </div>
+        <div class="contact-info-item">
+          <div class="label">Teléfono & WhatsApp</div>
+          <p>+57 300 123 4567</p>
+        </div>
+        <div class="contact-info-item">
+          <div class="label">Correo electrónico</div>
+          <p>hola@lumiere.com.co</p>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:32px">
+          <a href="#" class="social-link" style="border-color:var(--border)">ig</a>
+          <a href="#" class="social-link" style="border-color:var(--border)">fb</a>
+          <a href="#" class="social-link" style="border-color:var(--border)">tk</a>
+          <a href="#" class="social-link" style="border-color:var(--border)">pt</a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div style="margin-bottom:36px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--charcoal);margin-bottom:8px">Envíanos un mensaje</div>
+          <div style="font-size:12px;color:var(--warm-gray)">Te respondemos en menos de 2 horas</div>
+        </div>
+        <div class="form-row" style="margin-bottom:0">
+          <input type="text" class="form-control-contact" placeholder="Tu nombre">
+          <input type="email" class="form-control-contact" placeholder="Tu correo">
+        </div>
+        <input type="tel" class="form-control-contact" placeholder="Tu teléfono">
+        <select class="form-control-contact" style="appearance:none">
+          <option>¿En qué podemos ayudarte?</option>
+          <option>Consulta sobre servicios</option>
+          <option>Presupuesto evento especial</option>
+          <option>Paquetes empresariales</option>
+          <option>Alianzas comerciales</option>
+        </select>
+        <textarea class="form-control-contact" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea>
+        <button class="btn-send" onclick="this.textContent='¡Mensaje enviado! 🌸';this.disabled=true">Enviar Mensaje</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Lumiè<span>re</span></div>
+        <p>Salón de belleza de alta gama en Bogotá. Transformamos tu belleza con pasión, arte y productos de lujo internacional.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Manicure & Nail Art</a></li>
+          <li><a href="#">Pedicure Spa</a></li>
+          <li><a href="#">Maquillaje</a></li>
+          <li><a href="#">Skincare</a></li>
+          <li><a href="#">Paquetes Novia</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Salón</h4>
+        <ul>
+          <li><a href="#">Sobre Lumière</a></li>
+          <li><a href="#">Nuestro equipo</a></li>
+          <li><a href="#">Galería</a></li>
+          <li><a href="#">Blog de belleza</a></li>
+          <li><a href="#">Trabaja con nosotras</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">Calle 85 # 11-44</a></li>
+          <li><a href="#">+57 300 123 4567</a></li>
+          <li><a href="#">hola@lumiere.com.co</a></li>
+          <li><a href="#">Reservar cita</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© 2025 Lumière Beauty. Todos los derechos reservados.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">tk</a>
+        <a href="#" class="social-link">pt</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; });
+function animateRing() { ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12; ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px'; requestAnimationFrame(animateRing); }
+animateRing();
+document.querySelectorAll('a, button, .service-card, .gallery-item, .team-card, .cal-day, .time-slot').forEach(el => { el.addEventListener('mouseenter', () => { ring.style.width = '60px'; ring.style.height = '60px'; ring.style.opacity = '0.4'; }); el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6'; }); });
+
+// Navbar
+window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+
+// Mobile menu
+function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Calendar
+let currentDate = new Date();
+let selectedDate = null, selectedTime = null;
+const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const days = ['Do','Lu','Ma','Mi','Ju','Vi','Sá'];
+const times = ['9:00','9:30','10:00','10:30','11:00','11:30','12:00','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
+const unavailable = [2, 5, 9, 13];
+
+function renderCalendar() {
+  const y = currentDate.getFullYear(), m = currentDate.getMonth();
+  document.getElementById('calMonth').textContent = months[m] + ' ' + y;
+  const first = new Date(y, m, 1).getDay();
+  const total = new Date(y, m+1, 0).getDate();
+  const today = new Date();
+  let html = days.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+  for(let i = 0; i < first; i++) html += '<div class="cal-day empty"></div>';
+  for(let d = 1; d <= total; d++) {
+    const date = new Date(y, m, d);
+    const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isToday = date.toDateString() === today.toDateString();
+    const isSel = selectedDate && date.toDateString() === selectedDate.toDateString();
+    let cls = 'cal-day';
+    if(isPast) cls += ' disabled';
+    if(isToday) cls += ' today';
+    if(isSel) cls += ' selected';
+    const onclick = isPast ? '' : `onclick="selectDate(${y},${m},${d})"`;
+    html += `<div class="${cls}" ${onclick}>${d}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+function changeMonth(dir) { currentDate.setMonth(currentDate.getMonth() + dir); renderCalendar(); }
+
+function selectDate(y, m, d) {
+  selectedDate = new Date(y, m, d); selectedTime = null;
+  renderCalendar();
+  const tg = document.getElementById('timeGroup');
+  tg.style.display = 'block';
+  const slots = times.map((t, i) => {
+    const un = unavailable.includes(i);
+    return `<div class="time-slot ${un ? 'unavailable' : ''}" ${!un ? `onclick="selectTime('${t}',this)"` : ''}>${t}</div>`;
+  }).join('');
+  document.getElementById('timeSlots').innerHTML = slots;
+}
+
+function selectTime(time, el) {
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected'); selectedTime = time;
+}
+
+function confirmBooking() {
+  const name = document.getElementById('bName').value;
+  const service = document.getElementById('bService').value;
+  if(!name || !service || !selectedDate || !selectedTime) {
+    alert('Por favor completa todos los campos y selecciona fecha y hora.'); return;
+  }
+  document.getElementById('bookingForm').style.display = 'none';
+  const suc = document.getElementById('bookingSuccess');
+  suc.style.display = 'block';
+  document.getElementById('confirmDetails').innerHTML =
+    `<strong>${name}</strong><br>${service}<br>📅 ${selectedDate.toLocaleDateString('es-CO',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}<br>🕐 ${selectedTime}`;
+}
+function resetBooking() {
+  document.getElementById('bookingForm').style.display = 'block';
+  document.getElementById('bookingSuccess').style.display = 'none';
+  selectedDate = null; selectedTime = null;
+  document.getElementById('bName').value = '';
+  document.getElementById('bPhone').value = '';
+  document.getElementById('bEmail').value = '';
+  document.getElementById('bService').value = '';
+  document.getElementById('timeGroup').style.display = 'none';
+  renderCalendar();
+}
+
+renderCalendar();
+</script>
+</body>
+</html>
